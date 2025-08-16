@@ -1,0 +1,33 @@
+# Node.js / pnpm
+node_modules/
+.pnpm-debug.log
+.pnpm-store/
+.npmrc
+*.log
+
+# Build outputs
+dist/
+build/
+
+# Environment variables
+.env
+.env.*.local
+
+# Prisma
+prisma/dev.db
+prisma/dev.db-journal
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Coverage / Tests
+coverage/
+*.lcov
+.jest/

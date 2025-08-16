@@ -1,0 +1,44 @@
+// Schéma Prisma pour l'application BestTodo
+// Base de données avec utilisateurs et tâches
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// Modèle Utilisateur
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  nom       String
+  prenom    String
+  motDePasse String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relation : un utilisateur peut avoir plusieurs tâches
+  todos     Todo[]
+
+  @@map("users")
+}
+
+// Modèle Tâche
+model Todo {
+  id          Int      @id @default(autoincrement())
+  titre       String
+  description String?
+  termine     Boolean  @default(false)
+  dateEcheance DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relation : chaque tâche appartient à un utilisateur
+  userId      Int
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("todos")
+}
